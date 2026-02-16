@@ -1,0 +1,271 @@
+@import "../mixins/mixins-master";
+
+.lp-pricing-comparison {
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+
+  .lp-pricing__header {
+    margin-bottom: 42px;
+    text-align: left;
+
+    .title {
+      font-family: "sofia-pro", sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      line-height: 45px;
+      letter-spacing: -1.38px;
+      color: #0f0f0f;
+      margin: 0;
+
+      @include lg-up {
+        font-size: 52px;
+        line-height: 52px;
+        letter-spacing: -1.56px;
+      }
+
+      .highlight {
+        color: #589af2;
+      }
+
+      .mobile-only {
+        display: block;
+        @include lg-up {
+          display: none;
+        }
+      }
+    }
+  }
+
+  // Top Area (Above water)
+  .iceberg-top-area {
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      #ffffff 0%,
+      #e2e8f0 100%
+    ); // More subtle sky
+    padding-top: 40px;
+    position: relative;
+    text-align: center;
+    padding-bottom: 0;
+    z-index: 1;
+
+    .container {
+      position: relative;
+    }
+
+    .price-header {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      color: #589af1;
+      line-height: 1.2;
+      font-weight: 900;
+      position: relative;
+      z-index: 0; // Behind mountain
+
+      .prefix {
+        font-size: 24px;
+        font-weight: 700;
+        color: #000;
+        margin-right: 10px;
+        transform: translateY(-20px); // Align nicely
+
+        @include lg-up {
+          font-size: 40px;
+          transform: translateY(-40px);
+        }
+      }
+
+      .amount {
+        font-size: 100px;
+        letter-spacing: -3px;
+
+        @include lg-up {
+          font-size: 200px; // Very large
+        }
+      }
+    }
+
+    .price-subtitle {
+      text-align: right;
+      padding-right: 10px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #000;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2; // In front of mountain? Or behind?
+      /* 
+               If the mountain covers the bottom of the numbers, 
+               text usually sits nicely on the mountain or floats above.
+               Let's keep it above for readability.
+            */
+      @include md-up {
+        text-align: center;
+      }
+
+      @include lg-up {
+        padding-right: 0;
+        font-size: 40px;
+        position: absolute;
+        top: 60%;
+        left: 63%;
+        transform: translate(-50%, 40px); // Position below 3000
+        width: 100%;
+        margin-top: 0;
+        pointer-events: none; // Let clicks pass through if needed
+        z-index: 2;
+      }
+    }
+
+    .mountain-img {
+      position: relative;
+      z-index: 1; // In front of price (0)
+      margin-top: -100px;
+      margin-bottom: -10%;
+
+      @include lg-up {
+        margin-top: -80px; // More overlap on desktop
+        margin-bottom: 0;
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        @include lg-up {
+          max-width: 55%; // Larger max width
+        }
+      }
+    }
+  }
+
+  // Bottom Area (Below water)
+  .iceberg-bottom-area {
+    background-color: #00153e; // Fallback deep blue
+    background-image: url("../../assets/images/ice-bg-mobile.png"); // Mobile bg
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    padding-bottom: 60px;
+    color: #fff;
+    position: relative;
+    z-index: 2; // Above top area base
+
+    @include lg-up {
+      background-image: url("../../assets/images/ice-bg.png"); // Desktop bg
+      background-size: cover;
+      background-position: center top;
+      padding-bottom: 60px;
+    }
+
+    .divider-bar {
+      text-align: center;
+      padding: 20px 0;
+      width: 100%;
+      position: relative;
+      top: 0; // At the very top of the bottom area
+
+      h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+        text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+        color: #fff;
+
+        @include lg-up {
+          font-size: 28px;
+        }
+      }
+    }
+
+    .lp-cta-wrapper {
+      margin-top: 40px;
+      text-align: center;
+
+      .lp-btn {
+        background-color: #589af1;
+        color: #fff;
+        font-weight: 700;
+        padding: 15px 40px;
+        border-radius: 50px;
+        border: none;
+        font-size: 16px;
+        box-shadow: 0 10px 20px rgba(88, 154, 241, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 15px 30px rgba(88, 154, 241, 0.4);
+        }
+      }
+
+      .lp-cta-subtitle {
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+    }
+
+    .iceberg-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      position: relative;
+      min-height: 300px; // Minimal height for content
+
+      @include lg-up {
+        min-height: 470px; // Space for desktop spread
+        display: block; // Use absolute positioning
+      }
+
+      .feature-item {
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1.4;
+        text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8);
+        padding: 0 20px;
+
+        @include lg-up {
+          font-size: 18px;
+          position: absolute;
+          padding: 0;
+          width: 300px; // Fixed width for centering
+        }
+      }
+
+      // Desktop Absolute Positioning
+      @include lg-up {
+        .item-1 {
+          // Mehrstufige Qualitätssicherung
+          top: 50px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .item-2 {
+          // Langfristige Nachsorge
+          top: 150px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .item-3 {
+          // 4-Ärzte Kontrollsystem
+          top: 280px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .item-4 {
+          // High-End OP Technologie
+          top: 400px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+      }
+    }
+  }
+}
